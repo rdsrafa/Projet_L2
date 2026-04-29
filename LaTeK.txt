@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+
+\title{Rapport du Projet de Génération Automatique d'Articles Assistée par IA}
+\author{Membres du groupe : Rodrigues Rafael , Kamel Steven , Lacombe Alexis}
+\date{Double licence L2 2024-2025}
+
+\begin{document}
+
+\maketitle
+\href{http://journalnanterre.rf.gd/#home}{\textcolor{blue}{\faIcon{link} - Accès au site web}}
+
+\href{https://github.com/AlexisLacombe/projet_S3}{\textcolor{blue}{\faIcon{github} - Lien du GitHub}}
+
+\section{Introduction}
+
+Le projet consiste en la création d'un système de génération automatique d'articles pour un blog en ligne. L'objectif principal est de combiner des technologies modernes d'intelligence artificielle avec le web scraping pour collecter des articles, les résumer, les catégoriser, et les publier sur un site web. Ce système vise à produire du contenu pertinent et attrayant pour les utilisateurs, tout en explorant des opportunités de monétisation.
+
+\section{Objectifs}
+
+\begin{itemize}
+    \item Automatiser la collecte d'articles sur des sites d'actualité tels que Le Monde ou Le Figaro via le scraping.
+    \item Générer des résumés originaux et pertinents à l'aide d'un modèle de langage (Ollama).
+    \item Catégoriser automatiquement les articles pour une meilleure organisation.
+    \item Relier les données JSON au HTML pour afficher les informations sur le site.
+    \item Héberger le site web pour un accès public.
+    \item Explorer des opportunités de monétisation grâce à des publicités.
+\end{itemize}
+
+\section{Choix des Technologies}
+
+\subsection{Langage Python et JSON}
+Python est utilisé pour son efficacité dans le traitement des données et sa compatibilité avec les bibliothèques de scraping telles que \texttt{BeautifulSoup} et \texttt{Selenium}. Les articles collectés sont stockés dans des fichiers JSON, un format léger et facile à manipuler pour le traitement des données.
+
+\subsection{Ollama 3.2 pour la Génération de Résumés}
+Le modèle Ollama 3.2 est exploité pour sa capacité à produire des résumés concis et originaux grâce à des prompts spécifiques. Voici quelques exemples de prompts utilisés :
+\begin{itemize}
+    \item \textit{"Résume cet article en moins de 150 mots, en ne gardant que les idées principales, sans aucune introduction ou phrase d'explication."}
+    \item \textit{"Lis cet article et écris un résumé en tes propres mots. Ne copie aucun passage textuel, mais capture uniquement les idées générales."}
+    \item \textit{"Résume l’article suivant en ne mentionnant que les points les plus importants, de manière claire et structurée. Ne conserve pas de détails superflus."}
+    \item \textit{"Fournis un résumé objectif des points clés abordés dans cet article, sans inclure d’opinions ni de jugements personnels."}
+    \item \textit{"Ce résumé doit être original et généré sans plagier l'article."}
+\end{itemize}
+
+\subsection{HTML, CSS, et JavaScript pour le Blog}
+Ces langages sont choisis pour concevoir une interface utilisateur intuitive et interactive. HTML structure le contenu, CSS gère le style visuel, et JavaScript ajoute des fonctionnalités dynamiques telles que les systèmes de likes/dislikes. Les données JSON sont intégrées dans le HTML pour permettre un affichage dynamique des informations collectées et résumées.
+
+\subsection{Hébergement du Site Web}
+Le site a été hébergé pour un accès public, permettant aux utilisateurs de consulter les articles et leurs résumés. Cet hébergement garantit une disponibilité et une accessibilité maximales pour les visiteurs.
+
+\subsection{ChatGPT pour le Support au Développement}
+ChatGPT est utilisé en complément pour assister l'équipe dans des tâches variées, telles que :
+\begin{itemize}
+    \item Installer et configurer Ollama et les autres outils nécessaires.
+    \item Fournir des conseils sur la structure et le développement de la page web.
+    \item Optimiser les scripts de scraping ou de gestion des données.
+    \item Générer des contenus additionnels en fonction des besoins spécifiques du blog.
+\end{itemize}
+
+\subsection{Bibliothèques et Outils Utilisés}
+\begin{itemize}
+    \item \texttt{selenium} : Automatisation des navigateurs pour le scraping dynamique.
+    \item \texttt{webdriver-manager} : Gestion simplifiée des pilotes pour Selenium.
+    \item \texttt{BeautifulSoup} : Extraction de données à partir de pages HTML.
+    \item \texttt{langchain-ollama} : Intégration avec Ollama pour la génération de résumés.
+    \item \texttt{pytrends} : Analyse des tendances avec Google Trends.
+    \item \texttt{fuzzywuzzy} : Comparaison et manipulation de textes pour améliorer la catégorisation.
+    \item \texttt{sqlite3} : Stockage et gestion des données localement.
+\end{itemize}
+
+\section{Architecture du Système}
+
+Le système repose sur les étapes suivantes :
+
+\subsection{Étape 1 : Web Scraping}
+Un script en Python utilise des bibliothèques comme \texttt{BeautifulSoup} et \texttt{Selenium} pour extraire des articles depuis des sites d'actualité. Les articles collectés sont stockés dans un fichier JSON, contenant les titres, auteurs, dates et contenu brut des articles.
+
+\subsection{Étape 2 : Génération de Résumés}
+Un modèle de langage IA, tel que Ollama 3.2, est utilisé pour générer des résumés concis, pertinents et originaux des articles collectés. Les prompts spécifiques aident à orienter le modèle pour des résultats optimaux.
+
+\subsection{Étape 3 : Catégorisation}
+Les articles sont automatiquement classifiés dans des catégories (ex: politique, sport, technologie) à l'aide d'algorithmes simples ou d'un modèle IA léger.
+
+\subsection{Étape 4 : Publication sur un Blog}
+Les résumés et autres contenus générés sont publiés sur un blog conçu avec HTML, CSS, et JavaScript. Les données JSON sont reliées au HTML pour un affichage dynamique des articles, garantissant une mise à jour fluide des informations. Enfin, le site a été hébergé pour permettre un accès public.
+
+\section{Répartition des Tâches}
+
+\begin{itemize}
+    \item \textbf{Rafael} : Utilisation d'Ollama pour la génération des résumés.
+    \item \textbf{Steven} : Développement de la page web, intégration des contenus JSON et hébergement du site.
+    \item \textbf{Alexis} : Web scraping des articles et gestion des fichiers JSON.
+    \item \textbf{Tous les membres} : Utilisation de ChatGPT pour le support technique et le développement collaboratif.
+\end{itemize}
+
+\section{Technologies Utilisées}
+
+\begin{itemize}
+    \item \textbf{Langages} : Python, HTML/CSS, JavaScript.
+    \item \textbf{Frameworks et outils} : BeautifulSoup, Selenium, langchain-ollama, pytrends, fuzzywuzzy.
+    \item \textbf{Bases de données} : JSON pour stockage temporaire, SQLite pour la gestion locale des données.
+    \item \textbf{Environnement de développement} : Visual Studio Code, WSL, GitHub.
+\end{itemize}
+
+\section{Avancement et Résultats}
+
+\subsection{Progrès réalisés}
+\begin{itemize}
+    \item Les articles peuvent être scrapés et sauvegardés dans un fichier JSON.
+    \item Les résumés sont générés automatiquement grâce à des prompts précis.
+    \item Un prototype de blog est en cours de développement, avec des articles affichés dynamiquement.
+    \item Les données JSON ont été reliées au HTML pour un affichage fluide et interactif.
+    \item Le site web a été hébergé, permettant un accès public aux utilisateurs.
+    \item ChatGPT a aidé à résoudre des problèmes techniques et à accélérer le développement.
+\end{itemize}
+
+\subsection{Problèmes rencontrés}
+\begin{itemize}
+    \item Taille importante des fichiers JSON générés, nécessitant une optimisation.
+    \item Ajustement des prompts pour Ollama pour améliorer la qualité des résumés.
+    \item Intégration des résumés dans le blog à finaliser.
+\end{itemize}
+
+\section{Perspectives}
+
+\begin{itemize}
+    \item Automatiser l'intégration des résumés dans le blog.
+    \item Ajouter un système de suivi des tendances pour générer des articles thématiques basés sur des sujets populaires.
+    \item Améliorer les performances du scraping et de la gestion des données.
+    \item Tester et optimiser les publicités pour maximiser les revenus.
+\end{itemize}
+
+\section{Conclusion}
+
+Ce projet combine les dernières avancées en IA, scraping et développement web pour créer un système innovant de génération de contenu. Bien que des défis techniques subsistent, les résultats obtenus jusqu'à présent sont prometteurs et offrent des perspectives intéressantes pour l'évolution future du projet.
+
+\end{document}

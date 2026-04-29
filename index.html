@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumé d'Articles - RAS</title>
+    <!-- Importation d'une police moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Style général */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            padding-top: 60px; /* Pour laisser la place à la barre de nav */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Barre de navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00adb5;
+        }
+
+        nav ul li select {
+            background: #444;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 5px;
+            padding: 5px 10px;
+            margin-left: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li select:hover {
+            background: #00adb5;
+        }
+
+        /* Publicité du haut */
+        .ad-top {
+            width: 100%;
+            background: #fff;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .ad-top img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Conteneur principal (pub de gauche, articles, pub de droite) */
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 20px; /* Espace sous la pub du haut */
+        }
+
+        .ad-left, .ad-right {
+            width: 120px;
+            text-align: center;
+        }
+
+        .ad-left img, .ad-right img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Conteneur des articles */
+        .articles-container {
+            display: flex;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .articles-wrapper {
+            display: flex;
+            flex-wrap: nowrap;
+            animation: scrollArticles 15s linear infinite;
+        }
+
+        .articles-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollArticles {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .article-card {
+            background-color: #ffffffcc;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 300px;
+            opacity: 0;
+            animation: fadeInSlideUp 1s ease-in-out forwards;
+            cursor: pointer;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInSlideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .article-summary {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            height: 100px;
+            overflow: hidden;
+        }
+
+        .read-more {
+            color: #00adb5;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border-bottom: 2px solid #00adb5;
+            padding-bottom: 3px;
+            transition: color 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .read-more:hover {
+            color: #007a80;
+            border-color: #007a80;
+            transform: scale(1.05);
+        }
+
+        .like-dislike-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .like-dislike-buttons button {
+            background-color: #f1f1f1;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .like-dislike-buttons button:hover {
+            background-color: #e2e2e2;
+            transform: translateY(-2px);
+        }
+
+        .like-dislike-buttons span {
+            font-size: 16px;
+            color: #555;
+            align-self: center;
+        }
+
+        .comments-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .comments-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .comments-section button {
+            background-color: #00adb5;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .comments-section button:hover {
+            background-color: #00878c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#articles">Articles récents</a></li>
+            <li>
+                Catégories :
+                <select id="category-select" onchange="filterByCategory()">
+                    <option value="all">Toutes</option>
+                    <option value="politique">Politique</option>
+                    <option value="sport">Sport</option>
+                    <option value="economie">Économie</option>
+                    <option value="technologie">Technologie</option>
+                </select>
+            </li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Publicité du haut -->
+    <div class="ad-top">
+        <img src="publicite-haut.jpg" alt="Publicité Haut">
+    </div>
+
+    <!-- Section principale -->
+    <div class="main-content">
+        <div class="ad-left">
+            <img src="publicite-gauche.jpg" alt="Publicité Gauche">
+        </div>
+
+        <div class="articles-container">
+            <div class="articles-wrapper" id="articles-wrapper">
+                <!-- Articles générés dynamiquement -->
+            </div>
+        </div>
+
+        <div class="ad-right">
+            <img src="publicite-droite.jpg" alt="Publicité Droite">
+        </div>
+    </div>
+
+    <script>
+        let articlesData = [];
+        let originalArticlesHTML = "";
+
+        // Charger les articles depuis summaries.json
+        fetch('summaries.json')
+            .then(response => response.json())
+            .then(data => {
+                articlesData = data;
+                initArticles();
+            })
+            .catch(error => console.error("Erreur lors du chargement des articles :", error));
+
+        function buildArticlesList(articles) {
+            let html = "";
+            articles.forEach(article => {
+                html += `
+                <div class="article-card" data-category="${article.category}">
+                    <div class="article-meta">${article.source}</div>
+                    <div class="article-title">${article.title}</div>
+                    <div class="article-summary" data-fulltext="${article.summary.replace(/"/g, '&quot;')}">
+                        ${article.summary}
+                    </div>
+                    <a href="#" class="read-more" onclick="showFullSummary(this)">Lire plus</a>
+                    <div class="like-dislike-buttons">
+                        <button onclick="likeArticle(this)">👍</button>
+                        <span class="like-count">0</span>
+                        <button onclick="dislikeArticle(this)">👎</button>
+                        <span class="dislike-count">0</span>
+                    </div>
+                    <div class="comments-section">
+                        <textarea class="comment-input" placeholder="Ajouter un commentaire"></textarea>
+                        <button onclick="addComment(this)">Commenter</button>
+                        <div class="comments"></div>
+                    </div>
+                </div>`;
+            });
+            return html;
+        }
+
+        function initArticles() {
+            const wrapper = document.getElementById('articles-wrapper');
+            const html = buildArticlesList(articlesData);
+            wrapper.innerHTML = html;
+            originalArticlesHTML = html;
+        }
+
+        function showFullSummary(element) {
+            const card = element.closest('.article-card');
+            const titleElement = card.querySelector('.article-title');
+            const summaryElement = card.querySelector('.article-summary');
+            const fullText = summaryElement.getAttribute('data-fulltext');
+            const titleText = titleElement.textContent;
+
+            alert(`${titleText}\n\n${fullText}`);
+        }
+
+        function likeArticle(button) {
+            const card = button.closest('.article-card');
+            const likeCountElement = card.querySelector('.like-count');
+            likeCountElement.textContent = parseInt(likeCountElement.textContent, 10) + 1;
+        }
+
+        function dislikeArticle(button) {
+            const card = button.closest('.article-card');
+            const dislikeCountElement = card.querySelector('.dislike-count');
+            dislikeCountElement.textContent = parseInt(dislikeCountElement.textContent, 10) + 1;
+        }
+
+        function filterByCategory() {
+            const selectedCategory = document.getElementById('category-select').value;
+            const wrapper = document.getElementById('articles-wrapper');
+
+            if (selectedCategory === 'all') {
+                wrapper.innerHTML = originalArticlesHTML;
+            } else {
+                const filtered = articlesData.filter(a => a.category === selectedCategory);
+                const html = buildArticlesList(filtered);
+                wrapper.innerHTML = html;
+            }
+        }
+    </script>
+</body>
+</html>

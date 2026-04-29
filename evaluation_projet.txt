@@ -1,0 +1,26 @@
+Evaluation de Groupe - Projet de Génération Automatique d'Articles Assistée par IA
+
+Membres du groupe :
+
+Alexis Lacombe (43000268)
+
+Rodrigues Rafael (43002619)
+
+Kamel Steven (43005976)
+
+Nous avons travaillé ensemble sur le projet de création d'un système de génération automatique d'articles pour un blog en ligne, en combinant des technologies d'intelligence artificielle et de web scraping.
+
+Je tiens à souligner que chaque membre du groupe a pleinement rempli les tâches qui lui ont été assignées et a contribué de manière significative à l'avancement du projet.
+
+Rafael s'est occupé de la génération de résumés avec Ollama et de l'intégration de l'API, ce qui a permis de structurer et d'optimiser les résumés de manière efficace. Il a également créé des prompts pour ajuster les résumés.
+
+Steven a pris en charge le développement initial de la page web, ce qui a été une base solide pour l'intégration des articles et des résumés.
+
+De mon côté, j'ai effectué le web scraping des articles et leur stockage en JSON. J'ai également travaillé sur l'adaptation de la page HTML pour afficher ces articles et participé à l'hébergement du site.
+
+Tous les membres ont participé activement aux discussions, à la prise de décisions importantes concernant l'architecture du projet et l'optimisation des performances, ainsi qu'à la rédaction du compte rendu final.
+
+Je suis très satisfait de la façon dont chacun s'est impliqué et je pense que l'organisation du groupe a été efficace. Nous avons su répartir les tâches de manière équilibrée et progresser ensemble vers la réalisation de notre objectif commun.
+
+Alexis Lacombe
+
